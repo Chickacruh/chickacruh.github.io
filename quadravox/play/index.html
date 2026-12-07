@@ -5921,6 +5921,29 @@ html[data-theme=dark] .solved-toggle{background:#1d2530e6;border-color:#55657a}
 .start-picture-new{position:relative}
 .start-hero{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tour-actions .tour-skip{font-size:12px;font-weight:550;color:var(--ui-secondary,#6b7a8b)}
+
+/* Compact top bar: undo/redo use the same icons as desktop, and everything fits on small phones. */
+@media (max-width:820px), (pointer:coarse) and (max-width:1000px){
+ .topbar #undo::after,.topbar #redo::after{content:none}
+ .topbar #undo .ic,.topbar #redo .ic{width:18px;height:18px}
+}
+@media (max-width:520px){
+ .topbar .mobile-panel-trigger{gap:5px;padding-left:9px;padding-right:9px}
+ .topbar #export-menu>.ic{display:none}
+}
+@media (max-width:374px){
+ .topbar .mobile-panel-trigger span{display:none}
+ .topbar .mobile-panel-trigger{min-width:36px}
+}
+
+/* Mid-width desktops: the Place/Edit switch sits above the status line instead of covering it. */
+@media (min-width:1001px) and (max-width:1299px){
+ html[data-theme] .mode-switch{top:14px;left:162px;transform:none}
+ html[data-theme] .stage-top{top:66px}
+}
+
+/* The solved toggle belongs to classic puzzle view, not to Voxel sculpt. */
+#stagewrap.sculpting #puzzle-solved{display:none}
 </style>
 
 
@@ -9285,7 +9308,12 @@ function v3OpenReport(){let ov=$('#report-dialog');if(!ov){ov=document.createEle
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.classList.contains('hidden'))close()});
   const body=()=>`What happened:\n${$('#report-what').value.trim()||'(not described)'}\n\nSteps to reproduce:\n${$('#report-steps').value.trim()||'(none given)'}\n\n---\n${v3Diagnostics()}`;
   const title=()=>'Bug: '+($('#report-what').value.trim().split('\n')[0].slice(0,70)||'Snaplex problem');
-  const refresh=()=>{$('#report-github').href=SUPPORT.issues+'?title='+encodeURIComponent(title())+'&body='+encodeURIComponent(body());if(SUPPORT.email)$('#report-email').href='mailto:'+SUPPORT.email+'?subject='+encodeURIComponent(title())+'&body='+encodeURIComponent(body())};
+  // GitHub rejects very long links, so a long description is trimmed there (Copy report keeps all of it).
+  const ghLink=()=>{const head=SUPPORT.issues+'?title='+encodeURIComponent(title())+'&body=';let b=body();
+   if((head+encodeURIComponent(b)).length>7000){const note='\n\n(Trimmed: use Copy report for the full text.)\n\n---\n'+v3Diagnostics();let what=b.slice(0,b.indexOf('\n\n---\n'));
+    while(what.length&&(head+encodeURIComponent(what+note)).length>7000)what=what.slice(0,Math.floor(what.length*.9));b=what+note}
+   return head+encodeURIComponent(b)};
+  const refresh=()=>{$('#report-github').href=ghLink();if(SUPPORT.email)$('#report-email').href='mailto:'+SUPPORT.email+'?subject='+encodeURIComponent(title())+'&body='+encodeURIComponent(body())};
   $('#report-what').addEventListener('input',refresh);$('#report-steps').addEventListener('input',refresh);ov._refresh=refresh;
   $('#report-email').classList.toggle('hidden',!SUPPORT.email);$('#report-github').classList.toggle('hidden',!SUPPORT.issues);
   $('#report-copy').onclick=async()=>{try{await navigator.clipboard.writeText(title()+'\n\n'+body());$('#report-status').textContent='Report copied. Paste it wherever you contact the Snaplex team.'}catch(e){$('#report-status').textContent='Copy is blocked in this browser. Select the details and copy them manually.'}};}
