@@ -1,0 +1,521 @@
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <title>NES Tetris Trainer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Changa:wght@400;500&family=Press+Start+2P&display=swap"
+        rel="stylesheet">
+    <link href="styles/index.css" rel="stylesheet" type="text/css">
+    <link href="styles/controls.css" rel="stylesheet" type="text/css">
+    <link href="styles/left-panel.css" rel="stylesheet" type="text/css">
+    <link href="styles/center-panel.css" rel="stylesheet" type="text/css">
+    <link href="styles/right-panel.css" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+    <button id="left-drawer-tab" class="drawer-tab left" aria-expanded="false" aria-controls="left-panel"><span
+            class="tab-label">Settings</span><span class="chevron">❯</span></button>
+    <button id="right-drawer-tab" class="drawer-tab right" aria-expanded="false" aria-controls="right-panel"><span
+            class="chevron">❮</span><span class="tab-label">Analysis</span></button>
+    <div id="body-inner">
+        <h1 class="text-center">NES Tetris Trainer</h1>
+        <div id="header-row">
+            <h2 class="text-center" id="header-text"></h2>
+        </div>
+
+        <div id="main-area">
+
+            <div id="left-panel">
+                <h2>Settings</h2>
+                <div id="left-panel-inner">
+
+                    <div class="left-panel-section">
+                        <h6 class="section-title">
+                            Gameplay Settings
+                        </h6>
+
+
+                        <table class="settings-table">
+                            <tr>
+                                <td class="setting-label">
+                                    Piece Sequence
+                                </td>
+                                <td>
+                                    <textarea id="piece-sequence"
+                                        placeholder="Random (type here to override)"></textarea>
+                                </td>
+                            </tr>
+                            <tr style="display: none">
+                                <td class="setting-label">
+                                    Starting Board
+                                </td>
+                                <td>
+                                    <select id="starting-board">
+                                        <option value="0">Empty</option>
+                                        <option value="1">Dig Practice</option>
+                                        <option value="2">Custom</option>
+                                    </select>
+                                    <textarea id="paste-area" placeholder="Paste Image Here"></textarea>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="setting-label">
+                                    Game Speed
+                                </td>
+                                <td>
+                                    <select id="game-speed-dropdown">
+                                        <option value=1>Standard</option>
+                                        <option value=0.8>80%</option>
+                                        <option value=0.67>66.7%</option>
+                                        <option value=0.5>50%</option>
+                                        <option value=0.333333333>33%</option>
+                                    </select>
+                                </td>
+                            </tr>
+
+                        </table>
+                    </div>
+
+                    <div class="left-panel-section">
+                        <h6 class="section-title">
+                            Controls Settings
+                        </h6>
+
+                        <table class="settings-table">
+                            <tr>
+                                <td class="setting-label">
+                                    DAS Speed
+                                </td>
+                                <td>
+                                    <select id="das-speed-dropdown">
+                                        <option value="0">Standard DAS (10 Hz)</option>
+                                        <option value="1">11 Hz</option>
+                                        <option value="2">12 Hz</option>
+                                        <option value="3">13 Hz</option>
+                                        <option value="4">15 Hz</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="setting-label">
+                                    DAS Behavior
+                                </td>
+                                <td>
+                                    <select id="das-behavior-dropdown">
+                                        <option value="0">Standard</option>
+                                        <option value="2">Charged on Piece Spawn (Recommended)</option>
+                                        <option value="1">Always Charged</option>
+                                    </select>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="left-panel-section">
+                        <h6 class="section-title">
+                            Optional Modifications
+                        </h6>
+
+                        <table class="settings-table">
+                            <tr>
+                                <td class="setting-label">
+                                    Transition every 10 lines
+                                </td>
+                                <td>
+                                    <input id="transition-10-checkbox" type="checkbox">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="setting-label">
+                                    Reduce long bars
+                                </td>
+                                <td>
+                                    <input id="drought-checkbox" type="checkbox">
+                                </td>
+                            </tr>
+                            <!-- <tr>
+                            <td class="setting-label">
+                                Show digging hints
+                            </td>
+                            <td>
+                                <input id="digging-hints-checkbox" type="checkbox">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="setting-label">
+                                Show parity hints
+                            </td>
+                            <td>
+                                <input id="parity-hints-checkbox" type="checkbox">
+                            </td>
+                        </tr> -->
+                            <tr>
+                                <td class="setting-label">
+                                    Toggle fullscreen
+                                </td>
+                                <td>
+                                    <input id="fullscreen-checkbox" type="checkbox">
+                                </td>
+                            </tr>
+                            <tr style="display: none">
+                                <td class="setting-label">
+                                    Theory mode
+                                </td>
+                                <td>
+                                    <input id="theory-mode-checkbox" type="checkbox">
+                                </td>
+                            </tr>
+                        </table>
+
+                    </div>
+
+                    <canvas id="dummy-canvas"></canvas>
+                    <img id="pasted-image" />
+                </div>
+            </div>
+
+            <div id="left-spacer"></div>
+
+            <div id="center-panel">
+                <div id="move-rating" aria-live="polite" style="display: none;">
+                    <div id="move-rating-main">
+                        <span id="move-rating-icon"></span>
+                        <span id="move-rating-label"></span>
+                        <span id="move-rating-validating">
+                            <span class="move-rating-spinner" aria-hidden="true"></span>
+                            <span>Validating...</span>
+                        </span>
+                        <div id="move-rating-actions">
+                            <button id="ignore-mistake-button" style="display: none;"
+                                title="Accept this placement and resume">Ignore</button>
+                            <button id="retry-mistake-button" style="display: none;"
+                                title="Unpause and re-place this piece">Retry</button>
+                            <button id="continue-mistake-button" style="display: none;"
+                                title="Accept this placement and resume">Continue</button>
+                        </div>
+                    </div>
+                    <div id="move-rating-description">StackRabbit's initial check flagged this as a possible mistake,
+                        but further analysis validated your move.</div>
+                </div>
+                <div id="theory-mode-settings" style="display: none;">
+                    <span class="theory-settings-title">Theory Settings</span>
+                    <label class="theory-setting-item" for="theory-tap-speed">
+                        <span>Input Speed:</span>
+                        <select id="theory-tap-speed">
+                            <option value="">Unlimited</option>
+                            <option value="X....." selected>10 Hz</option>
+                            <option value="X.....X....X....">11 Hz</option>
+                            <option value="X....">12 Hz</option>
+                            <option value="X....X...">13 Hz</option>
+                            <option value="X...">15 Hz</option>
+                            <option value="X..">20 Hz</option>
+                            <option value="X..X.">24 Hz</option>
+                            <option value="X.">30 Hz</option>
+                        </select>
+                    </label>
+                    <label class="theory-setting-item theory-checkbox-item" for="theory-next-box-checkbox">
+                        <input id="theory-next-box-checkbox" type="checkbox">
+                        <span>Next Box</span>
+                    </label>
+                    <label class="theory-setting-item theory-checkbox-item" for="theory-timed-mode-checkbox">
+                        <input id="theory-timed-mode-checkbox" type="checkbox">
+                        <span>Timed</span>
+                        <span id="theory-timer-readout" style="display: none;">1.0s</span>
+                    </label>
+                </div>
+                <div id="game-container">
+                    <div id="board-wrapper">
+                        <div id="theory-timer-bar-track" style="display: none;">
+                            <div id="theory-timer-bar-fill"></div>
+                        </div>
+                        <canvas id="main-canvas" width="500" height="560"></canvas>
+                        <canvas id="preview-canvas" width="500" height="560"></canvas>
+                        <svg id="precompute-overlay" viewBox="0 0 240 480" aria-hidden="true"></svg>
+                    </div>
+
+                    <button class="button-primary" id="random-board-reset-button">
+                        ↺
+                    </button>
+
+                    <div id="pre-game-config">
+
+                        <div id="presets-panel">
+                            <div class="preset-section-title">Play Tetris</div>
+                            <div class="presets-section">
+                                <button class="preset-button" id="preset-standard">Standard</button>
+                                <button class="preset-button preset-new" id="preset-theory-mode">Theory Mode<span
+                                        class="new-badge">NEW</span></button>
+                                <button class="preset-button" id="preset-dig-practice" style="display: none">Dig
+                                    Practice</button>
+                            </div>
+
+                            <div class="preset-section-title">Research Tetris</div>
+                            <div class="presets-section">
+                                <button class="preset-button preset-new"
+                                    id="preset-adjustment-optimization">Adjustment Optimization<span
+                                        class="new-badge">NEW</span></button>
+                                <button class="preset-button" id="preset-edit-board">Edit Board</button>
+                                <button class="preset-button" id="preset-random-board">Random Board</button>
+                            </div>
+
+                            <div class="preset-section-title">Alternate Modes</div>
+                            <div class="presets-section">
+                                <button class="preset-button" id="preset-drought">Drought Practice</button>
+                                <button class="preset-button" id="preset-slow-killscreen">Slow Killscreen</button>
+                                <button class="preset-button" id="preset-slow-19">Slow 19+</button>
+                            </div>
+                        </div>
+                        <div id="level-select-container">
+                            <div id="level-select-title"><span>Level: </span><input id="level-select" type="number"
+                                    value="18"></input></div>
+                            <div id="level-choice-buttons">
+                                <button class="level-button" id="level-0">0</button>
+                                <button class="level-button" id="level-5">5</button>
+                                <button class="level-button" id="level-8">8</button>
+                                <button class="level-button" id="level-9">9</button>
+                                <button class="level-button" id="level-15">15</button>
+                                <button class="level-button selected" id="level-18">18</button>
+                                <button class="level-button" id="level-19">19</button>
+                                <button class="level-button" id="level-29">29</button>
+                            </div>
+                        </div>
+
+                        <center>
+                            <button class="button-primary" id="start-button">
+                                Start!
+                            </button>
+                        </center>
+                    </div>
+                </div>
+            </div>
+
+            <div id="middle-spacer"></div>
+
+            <div id="right-panel">
+                <h2>StackRabbit Analysis</h2>
+
+                <div id="engine-analysis">
+                    <div id="engine-mode-toggle" role="tablist" aria-label="Analysis mode">
+                        <button type="button" id="engine-mode-move-list" class="engine-mode-btn active"
+                            role="tab" aria-selected="true">Move List</button>
+                        <button type="button" id="engine-mode-adjustment-path" class="engine-mode-btn"
+                            role="tab" aria-selected="false">Adjustment Path</button>
+                    </div>
+                    <div id="ai-player-container" style="display: none;">
+                        <input id="ai-player-checkbox" type="checkbox">
+                        <span>AI Player</span>
+                    </div>
+                    <div id="engine-autopause">
+                        <input id="engine-autopause-checkbox" type="checkbox">
+                        <span>Auto-pause for</span>
+                        <select id="engine-autopause-level">
+                            <option value="blunder" selected>blunders</option>
+                            <option value="mistake">mistakes</option>
+                            <option value="inaccuracy">inaccuracies</option>
+                        </select>
+                        <span>during gameplay</span>
+                        <span class="eval-info autopause-info">
+                            <button class="eval-info-button" aria-label="About auto-pause thresholds"
+                                type="button">i</button>
+                            <div class="eval-info-popup">Blunders are defined as 15+ points worse than the best move.
+                                Mistakes are 10+ and Inaccuracies are 5+. Note that depth-3 eval is used for performance
+                                reasons,
+                                which can have discrepancies with the higher-depth eval.</div>
+                        </span>
+                    </div>
+                    <div id="engine-auto-analyze">
+                        <input id="engine-auto-analyze-checkbox" type="checkbox" checked>
+                        <span>Auto-analyze after pause</span>
+                    </div>
+                    <div id="engine-adj-auto-calc" class="adjustment-path-only">
+                        <input id="engine-adj-auto-calc-checkbox" type="checkbox">
+                        <span>Auto-calculate in Theory Mode</span>
+                    </div>
+                    <hr id="engine-section-divider">
+                    <div id="engine-config">
+                        <div id="engine-config-left">
+                            <span>Current: </span>
+                            <select id="engine-cur-piece">
+                                <option value="I">I</option>
+                                <option selected value="O">O</option>
+                                <option value="L">L</option>
+                                <option value="J">J</option>
+                                <option value="T">T</option>
+                                <option value="S">S</option>
+                                <option value="Z">Z</option>
+                            </select>
+                            <span>Next: </span>
+                            <span class="engine-next-controls">
+                                <input id="engine-use-next-checkbox" type="checkbox" checked
+                                    title="Uncheck to ignore the next piece in calculations">
+                                <select id="engine-next-piece">
+                                    <option value="">none</option>
+                                    <option value="I">I</option>
+                                    <option value="O">O</option>
+                                    <option value="L">L</option>
+                                    <option value="J">J</option>
+                                    <option value="T">T</option>
+                                    <option value="S">S</option>
+                                    <option value="Z">Z</option>
+                                </select>
+                            </span>
+                            <span>Input: </span>
+                            <select id="engine-tap-speed">
+                                <option value="das_no_qt">DAS (no QT)</option>
+                                <option value="das_qt">DAS (with QT)</option>
+                                <option value="X....." selected>10 Hz</option>
+                                <option value="X.....X....X....">11 Hz</option>
+                                <option value="X....">12 Hz</option>
+                                <option value="X...">15 Hz</option>
+                                <option value="X..">20 Hz</option>
+                                <option value="X..X.">24 Hz</option>
+                                <option value="X.">30 Hz</option>
+                            </select>
+                            <span class="move-list-only">Depth: </span>
+                            <select id="engine-depth-select" class="move-list-only">
+                                <option value="7x1">Shallow (1)</option>
+                                <option value="49x2">Fast (2)</option>
+                                <option value="343x3">Medium (3)</option>
+                                <option value="1500x6" selected>High-Depth (6)</option>
+                                <option value="3000x10">Deepest (10)</option>
+                            </select>
+                            <span class="adjustment-path-only">Thinking Time: </span>
+                            <select id="engine-thinking-time" class="adjustment-path-only">
+                                <option value="1000">1 second</option>
+                                <option value="3000" selected>3 seconds</option>
+                                <option value="10000">10 seconds</option>
+                            </select>
+                            <span class="adjustment-path-only">Reaction: </span>
+                            <select id="engine-reaction-time" class="adjustment-path-only">
+                                <option value="0">0f (instant)</option>
+                                <option value="12">12f (200ms)</option>
+                                <option value="15">15f (250ms)</option>
+                                <option value="18" selected>18f (300ms)</option>
+                                <option value="21">21f (350ms)</option>
+                                <option value="24">24f (400ms)</option>
+                                <option value="30">30f (500ms)</option>
+                                <option value="60">No adjustments</option>
+                            </select>
+                            <span>Aggression: </span>
+                            <select id="engine-aggression-select">
+                                <option value="safe" selected>Safe</option>
+                                <option value="aggro">Aggressive</option>
+                                <option value="hyper">Hyper-aggressive</option>
+                            </select>
+                        </div>
+                        <div id="engine-calculate-row">
+                            <button class="button-primary" id="engine-calculate-button">Calculate</button>
+                        </div>
+                    </div>
+                    <div id="engine-results-wrap">
+                        <div id="engine-spinner" aria-hidden="true"></div>
+                        <div id="inexhaustive-warning">
+                            <img id="inexhaustive-warning-icon" width="15" height="15"
+                                src="static/warning_icon_transparent.webp" />
+                            <div id="inexhaustive-warning-text"> <!-- populated programmatically --> </div>
+                        </div>
+                        <div id="engine-grid"></div>
+                    </div>
+                    <div id="engine-backend-error"></div>
+                </div>
+
+                <div id="right-panel-spacer"></div>
+
+            </div>
+
+            <div id="right-spacer"></div>
+        </div>
+
+        <div id=controls-container>
+            <div class="key-combo">
+                <div class="key-explanation">Rotate pieces</div>
+                <div class="key-set">
+                    <div id="key-rot-left" class="key">K</div>
+                    <div id="key-rot-right" class="key">L</div>
+                </div>
+            </div>
+            <div class="key-combo" id="controls-move-pieces">
+                <div class="key-explanation">Move pieces</div>
+                <div class="key-set">
+                    <div id="key-left" class="key">A</div>
+                    <div id="key-down" class="key">S</div>
+                    <div id="key-right" class="key">D</div>
+                </div>
+            </div>
+            <div class="key-combo">
+                <div class="key-explanation" id="controls-mouse-label">Edit board</div>
+                <img class="mouse-img" src="static/mouse icon.jpg"> </img>
+            </div>
+            <div class="key-combo">
+                <div class="key-explanation">Start/Pause</div>
+                <div class="key-set">
+                    <div id="key-start-pause" class="key">ENTER</div>
+                </div>
+            </div>
+            <div class="key-combo">
+                <div class="key-explanation">Restart</div>
+                <div class="key-set">
+                    <div id="key-restart" class="key">R</div>
+                </div>
+            </div>
+            <div class="key-combo">
+                <div class="key-explanation">Quit to Menu</div>
+                <div class="key-set">
+                    <div id="key-quit" class="key">Q</div>
+                </div>
+            </div>
+            <div class="key-combo">
+                <div class="key-explanation">Undo/Redo</div>
+                <div class="key-set">
+                    <div id="key-undo" class="key">V</div>
+                    <div id="key-redo" class="key">B</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="edit-key">Press a new key!</div>
+    <div id="theory-unreachable-toast" role="status" aria-live="polite">Not reachable with current input settings</div>
+
+    <div id="input-seq-modal" class="modal-backdrop" role="dialog" aria-modal="true"
+        aria-labelledby="input-seq-modal-title" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="input-seq-modal-title">Input Sequence Explanation</h3>
+                <button type="button" id="input-seq-modal-close" class="modal-close-btn"
+                    aria-label="Close">&times;</button>
+            </div>
+            <p class="modal-intro">Each character represents one frame. Pre-reaction shows the initial inputs before
+                reacting, then each piece row shows the continuation.</p>
+            <div class="modal-section-title">Basic Inputs</div>
+            <div class="input-seq-grid">
+                <div class="input-seq-row"><code>.</code><span>No input (wait / fall)</span></div>
+                <div class="input-seq-row"><code>L R</code><span>Shift left / right</span></div>
+                <div class="input-seq-row"><code>A B</code><span>Rotate CW / CCW</span></div>
+            </div>
+            <div class="modal-section-title">Combined Shift + Rotation</div>
+            <p class="modal-note">Tip: <code>L, E, F</code> come from the word "left" and <code>R, I, G</code> come from the word "right".</p>
+            <div class="input-seq-grid">
+                <div class="input-seq-row"><code>E</code><span>Left + A</span></div>
+                <div class="input-seq-row"><code>F</code><span>Left + B</span></div>
+                <div class="input-seq-row"><code>I</code><span>Right + A</span></div>
+                <div class="input-seq-row"><code>G</code><span>Right + B</span></div>
+            </div>
+            <div class="modal-section-title">DAS-Specific Markers</div>
+            <div class="input-seq-grid">
+                <div class="input-seq-row"><code>_</code><span>Hold direction through ARE (0 frames, preserves DAS)</span></div>
+                <div class="input-seq-row"><code>l r</code><span>Hold left / right without shifting (charging or wall-charging)</span></div>
+                <div class="input-seq-row"><code>e f i g</code><span>Rotate while still holding L/R for DAS</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+
+    <div id="credits">Developed by Greg Cannon.<br> Source code
+        available on <a href="https://github.com/GregoryCannon/TetrisTrainer">Github</a>.</div>
+</body>
+
+</html>

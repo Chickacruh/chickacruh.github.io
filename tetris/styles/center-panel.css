@@ -1,0 +1,493 @@
+#center-panel {
+  display: block;
+  margin: 0 auto;
+}
+
+#game-container {
+  display: flex;
+  flex-direction: column;
+  background: #cbd8de;
+  padding: 30px;
+  position: relative;
+}
+
+@media (prefers-color-scheme: dark) {
+  #game-container {
+    background: hsl(0, 0%, 8%);
+  }
+}
+
+#pre-game-config {
+  position: absolute;
+  z-index: 10;
+  background-color: black;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+}
+
+/* Safe-centering spacers: content stays centered when it fits, but can still
+   be scrolled to (instead of clipping the top) when it overflows. */
+#pre-game-config::before,
+#pre-game-config::after {
+  content: "";
+  margin: auto;
+}
+
+#random-board-reset-button {
+  position: absolute;
+  right: 45px;
+  bottom: 30px;
+  width: 80px;
+  height: 80px;
+  background: #f38805;
+  font-size: 70px;
+  line-height: 0px;
+  border: 1px solid black;
+}
+
+#random-board-reset-button:hover {
+  background: #d4984e;
+}
+
+.preset-section-title {
+  text-align: center;
+  margin-top: clamp(16px, 2vh, 26px);
+  margin-bottom: clamp(4px, 0.5vh, 8px);
+  font-size: clamp(18px, 2.2vh, 24px);
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  color: #f0f4f8;
+}
+
+.preset-section-title:first-child {
+  margin-top: 0;
+}
+
+.presets-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.preset-button {
+  position: relative;
+  display: inline-block;
+  font-size: clamp(16px, 1.9vh, 21px);
+  padding: clamp(2px, 0.4vh, 6px) clamp(4px, 0.8vh, 10px);
+}
+
+.presets-section button {
+  margin: clamp(4px, 0.5vh, 7px) clamp(5px, 0.6vh, 8px);
+}
+
+.new-badge {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  line-height: 1;
+  padding: 2.5px 5px;
+  border-radius: 999px;
+  background: #e03e36;
+  color: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+#level-select-container {
+  max-width: clamp(200px, 26vh, 300px);
+  margin-top: clamp(30px, 3.5vh, 48px);
+}
+
+#level-select {
+  margin: 0 auto;
+  height: clamp(25px, 3vh, 34px);
+  font-size: 18px;
+  text-align: center;
+  border-radius: 5px;
+  border: solid 1px gray;
+}
+
+#level-select-title {
+  text-align: center;
+}
+
+#level-select-container input {
+  max-width: clamp(60px, 7vh, 84px);
+  font-family: "Changa", sans-serif;
+  font-size: clamp(20px, 2.4vh, 26px);
+}
+
+#level-choice-buttons {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.level-button {
+  min-width: clamp(44px, 5.2vh, 62px);
+  min-height: clamp(32px, 3.8vh, 46px);
+  margin: clamp(2px, 0.3vh, 5px);
+  font-size: clamp(15px, 1.8vh, 20px);
+  padding: 2px;
+  font-family: "Press Start 2P", sans-serif;
+}
+
+#start-button {
+  margin-top: clamp(20px, 2.5vh, 34px);
+  padding: clamp(4px, 0.6vh, 10px) clamp(30px, 4vh, 46px);
+  font-size: clamp(20px, 2.4vh, 28px);
+}
+
+/* Move-rating banner — a chess-style annotation (?? blunder, X mistake,
+   ? inaccuracy, green check good, !! brilliant) for the move that triggered
+   an auto-pause, shown above the playfield. While the deeper post-pause
+   analysis runs it appears greyed-out with a "Validating..." spinner, then
+   resolves to its final verdict. */
+#move-rating {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: fit-content;
+  margin: 0 auto 12px;
+  padding: 10px 26px 12px;
+  border-radius: 12px;
+  background: #3d434c;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  line-height: 1.35;
+  user-select: none;
+}
+
+#move-rating-main {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+#move-rating-icon {
+  display: flex;
+  align-items: center;
+  line-height: 1;
+}
+
+/* Icons are inline SVGs sized by height, so the double-glyph marks (?? / !!)
+   render proportionally wider than the singles instead of squashing. */
+#move-rating-icon svg {
+  display: block;
+  height: 20px;
+  width: auto;
+}
+
+#move-rating-label {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+/* Pause-dismissal actions (Ignore/Retry, or Continue once the analysis has
+   cleared the move), divided off from the verdict itself. */
+#move-rating-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 6px;
+  padding-left: 16px;
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+#move-rating-actions button {
+  font-size: 14px;
+  padding: 2px 12px;
+}
+
+/* Severity styling: a tinted card plus matching icon/label color, so the
+   verdict reads at a glance. Palette matches the analysis panel's mistake
+   tiers (brightened for dark-card contrast). */
+/* Blunder gets the loudest treatment — a deep saturated red card with a
+   bright outline and glow, so the worst verdict reads as severe at a
+   glance (the gentler severities stay muted by comparison). */
+#move-rating[data-rating="blunder"] {
+  background: rgba(186, 45, 38, 0.42);
+  border-color: rgba(255, 96, 86, 0.9);
+  box-shadow: 0 0 26px rgba(224, 86, 79, 0.4), 0 0 9px rgba(255, 96, 86, 0.3);
+}
+
+#move-rating[data-rating="blunder"] #move-rating-icon,
+#move-rating[data-rating="blunder"] #move-rating-label {
+  color: #ff7168;
+}
+
+#move-rating[data-rating="mistake"] {
+  background: rgba(224, 142, 60, 0.14);
+  border-color: rgba(224, 142, 60, 0.5);
+  box-shadow: 0 0 22px rgba(224, 142, 60, 0.16);
+}
+
+#move-rating[data-rating="mistake"] #move-rating-icon,
+#move-rating[data-rating="mistake"] #move-rating-label {
+  color: #e08e3c;
+}
+
+#move-rating[data-rating="inaccuracy"] {
+  background: rgba(232, 200, 64, 0.13);
+  border-color: rgba(232, 200, 64, 0.45);
+  box-shadow: 0 0 22px rgba(232, 200, 64, 0.15);
+}
+
+#move-rating[data-rating="inaccuracy"] #move-rating-icon,
+#move-rating[data-rating="inaccuracy"] #move-rating-label {
+  color: #e8c840;
+}
+
+#move-rating[data-rating="good"] {
+  background: rgba(79, 193, 118, 0.14);
+  border-color: rgba(79, 193, 118, 0.5);
+  box-shadow: 0 0 22px rgba(79, 193, 118, 0.16);
+}
+
+#move-rating[data-rating="good"] #move-rating-icon,
+#move-rating[data-rating="good"] #move-rating-label {
+  color: #4fc176;
+}
+
+#move-rating[data-rating="brilliant"] {
+  background: rgba(65, 167, 224, 0.15);
+  border-color: rgba(65, 167, 224, 0.55);
+  box-shadow: 0 0 22px rgba(65, 167, 224, 0.18);
+}
+
+#move-rating[data-rating="brilliant"] #move-rating-icon,
+#move-rating[data-rating="brilliant"] #move-rating-label {
+  color: #41a7e0;
+}
+
+/* Tentative state: the depth-3 verdict waits, greyed out, until the deeper
+   analysis confirms or overturns it. Placed after the data-rating rules so
+   the neutral card wins while validation is pending. */
+#move-rating.validating {
+  background: #3d434c;
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: none;
+}
+
+#move-rating.validating #move-rating-icon,
+#move-rating.validating #move-rating-label {
+  opacity: 0.5;
+}
+
+#move-rating-validating {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  color: #9aa2ab;
+}
+
+.move-rating-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #0088c7;
+  border-radius: 50%;
+  animation: move-rating-spin 0.8s linear infinite;
+}
+
+@keyframes move-rating-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Explanatory subline for the Good/Brilliant verdicts — a flagged move
+   turning out fine is confusing without context. */
+#move-rating-description {
+  display: none;
+  max-width: min(480px, calc(100vw - 80px));
+  font-size: 13.5px;
+  text-align: center;
+  color: #b9c0c8;
+  /* The description embeds a \n after "…flagged this as a X," so the
+     resolution lands on its own line. */
+  white-space: pre-line;
+}
+
+/* The flagged severity is underlined for emphasis. */
+#move-rating-description u {
+  text-underline-offset: 2px;
+}
+
+#move-rating.has-description #move-rating-description {
+  display: block;
+}
+
+#theory-mode-settings {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: fit-content;
+  margin: 0 auto 10px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: #2f343c;
+  font-family: "Changa", sans-serif;
+  font-size: 14px;
+  line-height: 1.2;
+  color: #e6eaef;
+}
+
+.theory-settings-title {
+  font-weight: 500;
+  color: #aeb7c2;
+  padding-right: 10px;
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.theory-setting-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.theory-checkbox-item {
+  cursor: pointer;
+  user-select: none;
+}
+
+.theory-checkbox-item input[type="checkbox"] {
+  margin: 0;
+  cursor: pointer;
+}
+
+#theory-timer-readout {
+  font-variant-numeric: tabular-nums;
+  min-width: 34px;
+  text-align: right;
+  font-size: 13px;
+  color: #aeb7c2;
+}
+
+#theory-timer-bar-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* Matches the 10-column playfield width out of the 16-column canvas */
+  width: 62.5%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+  z-index: 5;
+}
+
+#theory-timer-bar-fill {
+  height: 100%;
+  width: 100%;
+  background: #4fc176;
+}
+
+#theory-tap-speed {
+  font-family: "Changa", sans-serif;
+  font-size: 14px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #1e2228;
+  color: #f0f3f7;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+#theory-unreachable-toast {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 200;
+  pointer-events: none;
+  padding: 6px 10px;
+  border-radius: 5px;
+  background: rgba(110, 28, 30, 0.96);
+  border: none;
+  color: #ffffff;
+  font-family: "Changa", sans-serif;
+  font-size: 13px;
+  line-height: 1.25;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+#theory-unreachable-toast.visible {
+  opacity: 1;
+}
+
+#main-canvas {
+  image-rendering: pixelated;
+  margin: auto;
+  flex: 1;
+  grid-area: 1 / 1;
+  /* Fill the space left by the surrounding chrome (title, header, container
+     padding, controls bar, credits ≈ 380px) without ever scrolling the page.
+     Floored so the board stays usable on short windows, capped for very tall
+     ones. Width follows automatically to preserve the aspect ratio. */
+  height: clamp(420px, calc(100vh - 380px), 840px);
+  width: auto;
+}
+
+#board-wrapper {
+  position: relative;
+  display: grid;
+  margin: auto;
+  line-height: 0;
+}
+
+#preview-canvas {
+  grid-area: 1 / 1;
+  image-rendering: pixelated;
+  pointer-events: none;
+  display: none;
+  /* Must always match #main-canvas exactly so the overlay stacks aligned. */
+  height: clamp(420px, calc(100vh - 380px), 840px);
+  width: auto;
+}
+
+#precompute-overlay {
+  grid-area: 1 / 1;
+  /* Covers the 10-column playfield (cols 0..9 out of the 16-column canvas). */
+  width: 62.5%;
+  height: 100%;
+  pointer-events: none;
+  display: none;
+  z-index: 4;
+  transition: opacity 0.12s ease;
+}
+
+#precompute-overlay.board-hover-dim {
+  opacity: 0.25;
+}
+
+/* While the right drawer is docked, shrink the board if needed so that
+   board + drawer always fit side-by-side (no horizontal scrolling). The
+   board's width is height * 500/560, and the game container adds 60px of
+   horizontal padding, hence the 1.12 factor and -60px. */
+@media (min-width: 701px) {
+
+  body.right-open #main-canvas,
+  body.right-open #preview-canvas {
+    height: min(clamp(420px, calc(100vh - 380px), 840px),
+        calc((100vw - var(--right-drawer-width) - 60px) * 1.12));
+  }
+}

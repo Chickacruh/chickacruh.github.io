@@ -1,0 +1,256 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: white;
+  font-family: "Changa", sans-serif;
+  font-weight: 400;
+  background-color: #232528;
+}
+
+:root {
+  --left-drawer-width: 320px;
+  --right-drawer-width: 330px;
+}
+
+#body-inner {
+  margin: 0;
+  padding-top: 20px;
+  background-color: #232528;
+  width: 100%;
+  max-width: none;
+  box-shadow: none;
+  transition: padding-right 0.3s ease;
+}
+
+.text-center {
+  text-align: center;
+}
+
+h1 {
+  margin: 10px 0 0 0;
+}
+
+#header-text {
+  min-height: 40px;
+  margin: 0 0 10px 0;
+  font-size: 20px;
+}
+
+#header-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+#ignore-mistake-button {
+  font-size: 14px;
+  padding: 2px 14px;
+  white-space: nowrap;
+}
+
+button {
+  color: white;
+  border: none;
+  /* background-color: #f38805; */
+  background-color: #2f647d;
+  border-radius: 5px;
+  font-family: "Changa", sans-serif;
+}
+
+button:hover {
+  background-color: #d4984e;
+}
+
+.button-primary {
+  background: #d96a00;
+  /* background: #ff3223; */
+}
+
+.button-primary:hover:enabled {
+  background: #d4984e;
+}
+
+button:focus {
+  outline: none;
+}
+
+button:active {
+  transform: translate(0px, 1px);
+  outline: none;
+}
+
+button:disabled {
+  background-color: #bbb;
+}
+
+.selected,
+.selected:hover {
+  background-color: #d96a00;
+}
+
+#main-area {
+  display: flex;
+  flex-direction: row;
+  overflow: visible;
+  margin: 0 auto;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+#left-spacer,
+#middle-spacer,
+#right-spacer {
+  display: none;
+}
+
+/* Edge drawer tabs — always visible at the true viewport edge */
+.drawer-tab {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 101;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 12px;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  cursor: pointer;
+  background-color: #2f647d;
+  border: none;
+  transition: left 0.3s ease, right 0.3s ease, background-color 0.15s ease,
+    padding 0.3s ease;
+}
+
+.drawer-tab:hover {
+  background-color: #d4984e;
+}
+
+.drawer-tab.left {
+  left: 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.drawer-tab.right {
+  right: 0;
+  border-radius: 8px 0 0 8px;
+}
+
+/* Chevron indicators — on the center side of the label */
+.drawer-tab .tab-label {
+  display: block;
+  max-width: 100px;
+  opacity: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: opacity 0.2s ease, max-width 0.3s ease;
+}
+
+.drawer-tab .chevron {
+  display: block;
+  font-size: 12px;
+  line-height: 1;
+  margin: 0;
+  transition: transform 0.3s ease;
+}
+
+body.left-open #left-drawer-tab .chevron,
+body.right-open #right-drawer-tab .chevron {
+  transform: rotate(180deg);
+}
+
+.drawer-tab:active {
+  transform: translateY(-50%) translateY(1px);
+}
+
+body.left-open #left-drawer-tab {
+  left: var(--left-drawer-width);
+  padding-left: 14px;
+  padding-right: 14px;
+}
+
+body.right-open #right-drawer-tab {
+  right: var(--right-drawer-width);
+  padding-left: 14px;
+  padding-right: 14px;
+}
+
+/* The open right drawer docks at the viewport edge, so reserve room for it
+   instead of covering the page; the centered layout slides the board (and
+   header/controls/credits) left to sit beside it. */
+body.right-open #body-inner {
+  padding-right: var(--right-drawer-width);
+}
+
+body.left-open #left-drawer-tab .tab-label,
+body.right-open #right-drawer-tab .tab-label {
+  max-width: 0;
+  opacity: 0;
+}
+
+@media (max-width: 700px) {
+  :root {
+    --left-drawer-width: 85vw;
+    --right-drawer-width: 85vw;
+  }
+
+  /* An 85vw drawer leaves no room for side-by-side content, so on very
+     narrow screens the drawer covers the page like it always did. */
+  body.right-open #body-inner {
+    padding-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer-tab,
+  #body-inner,
+  #left-panel,
+  #right-panel {
+    transition: none !important;
+  }
+}
+
+.stats-header,
+.stats-content {
+  text-align: left;
+}
+
+.stats-header {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 0;
+}
+
+.stats-content {
+  min-width: 100px;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+#dummy-canvas {
+  display: none;
+  margin: 0 auto;
+  transition: height 2s ease;
+}
+
+#credits {
+  font-family: monospace;
+  display: block;
+  padding: 5px;
+  margin: 20px auto;
+  text-align: center;
+}
+
+#credits a {
+  color: white;
+}
+
+#credits a:visited {
+  color: rgb(255, 218, 169);
+}
