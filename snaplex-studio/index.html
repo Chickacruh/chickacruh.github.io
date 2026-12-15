@@ -6837,6 +6837,63 @@ html[data-theme] .v10-guide h3{margin:0;font-size:17px;line-height:1.25}
  html[data-theme] #startup .v6-hero p{color:rgba(255,255,255,.88);width:auto}
 }
 @media (max-width:600px){html[data-theme] .v6-hero{height:226px}}
+
+/* ================= v11 ================= */
+/* phone: Save next to Tools */
+.v11-save-btn{display:none}
+@media (max-width:600px),(max-height:500px){
+ body.v5-create:not(.v7-sculpt):not(.v5-wizarding):not(.v5-stepping) .v11-save-btn{position:absolute;z-index:15;top:8px;left:var(--v11-save-x,243px);display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--ui-line,#d6dee8);border-radius:11px;background:var(--ui-card,#fff);color:var(--ui-text,#1b2633);font:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 1px 3px #0f172a14}
+ .v11-save-btn .ic{width:15px;height:15px}
+ .v11-save-btn.is-saved{color:#1d8a46}
+ .v11-save-btn:disabled{opacity:.5}
+}
+#v5-create-tools [data-v11-save].is-saved{color:#1d8a46}
+/* QR: three buttons on a phone */
+.qr-actions button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.qr-actions button .ic{width:17px;height:17px;flex:none}
+.qr-actions.v11-three{flex-wrap:wrap}
+.qr-actions.v11-three #qr-copy{flex-basis:100%;order:3}
+/* name a build */
+.v11-field{display:grid;gap:6px;text-align:left;margin:4px 0 2px}
+.v11-field span{font-size:12.5px;font-weight:650;color:var(--ui-secondary,#5d6b7c)}
+.v11-field input{height:46px;padding:0 13px;border:1px solid var(--ui-line,#d6dee8);border-radius:12px;background:var(--ui-input,#fff);color:inherit;font:inherit;font-size:16px}
+.v11-field input:focus{outline:2px solid var(--ui-blue,#1f7ae0);outline-offset:1px;border-color:transparent}
+.v11-name .v5-dialog-link{align-self:center;min-height:40px;padding:0 14px}
+/* My stuff */
+.v11-wrap{max-width:1080px;margin:0 auto}
+.v11-head{display:flex;align-items:baseline;gap:8px;margin:26px 0 10px}
+.v8-mine .v11-head h3{margin:0}
+.v11-head span{font-size:13px;font-weight:650;color:var(--ui-secondary,#5d6b7c)}
+.v11-solved{display:flex;align-items:center;gap:13px;width:100%;padding:14px 14px 14px 13px;border:1px solid var(--ui-line,#d6dee8);border-radius:17px;background:var(--ui-card,#fff);color:inherit;font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.v11-solved:hover{border-color:#9fc3ee;box-shadow:0 4px 16px #0f172a12}
+.v11-solved>.ic{width:20px;height:20px;color:var(--ui-secondary,#5d6b7c);flex:none}
+.v11-solved-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:#e3f4e9;color:#1d8a46;flex:none}
+html[data-theme="dark"] .v11-solved-ic{background:#1d3a2a;color:#5fd08d}
+.v11-solved-ic .ic{width:22px;height:22px;stroke-width:2.6}
+.v11-solved-t{flex:1;min-width:0;display:grid;gap:2px}
+.v11-solved-t strong{font-size:16px;letter-spacing:-.01em}
+.v11-solved-t small{font-size:13px;color:var(--ui-secondary,#5d6b7c);font-variant-numeric:tabular-nums}
+.v11-bar{display:block;height:5px;margin-top:6px;border-radius:3px;background:var(--ui-input,#eef2f6);overflow:hidden}
+.v11-bar i{display:block;height:100%;min-width:5px;border-radius:3px;background:#2fb463}
+.v11-back{display:inline-flex;align-items:center;gap:3px;height:36px;margin:-4px 0 6px -8px;padding:0 10px 0 4px;border:0;border-radius:10px;background:none;color:var(--ui-blue,#1f7ae0);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.v11-back:hover{background:var(--ui-hover,#eef2f6)}
+.v11-back .ic{width:20px;height:20px}
+.v8-mine .v11-sub-line{margin:-8px 0 16px;font-size:14px;color:var(--ui-secondary,#5d6b7c)}
+.v11-build{position:relative}
+.v11-card-acts{position:absolute;right:4px;bottom:6px;display:flex;gap:0}
+.v11-act{display:grid;place-items:center;width:32px;height:34px;border:0;border-radius:10px;background:none;color:var(--ui-secondary,#5d6b7c);cursor:pointer}
+.v11-act:hover{background:var(--ui-hover,#eef2f6);color:var(--ui-text,#1b2633)}
+.v11-del:hover{color:#c0392b}
+.v11-act .ic{width:16px;height:16px}
+.v11-build .puzzle-name,.v11-build .v8-level{margin-right:62px}
+/* computer: My stuff sits under the top bar, and the bar keeps working */
+@media (min-width:601px) and (min-height:501px){
+ #v8-mine{top:var(--v11-top,61px);padding:26px 32px 40px}
+ .v8-mine h2{font-size:30px}
+ .v11-wrap .v8-grid{grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:14px}
+}
+.v5-mode button[data-mode=mine].active{color:#b7791f}
+@media (max-width:385px){body.v5-create .v11-save-btn{width:40px;padding:0!important;justify-content:center}.v11-save-btn span{display:none}.v11-save-btn .ic{width:18px!important;height:18px!important}}
 </style>
 
 
@@ -18335,9 +18392,9 @@ onmessage=e=>{try{const d=e.data;
 <script>
 (()=>{'use strict';
 /* ---------------------------------------------------------------------------
-   Snaplex v3.5 — app configuration and shared helpers.
+   Snaplex v3.6 — app configuration and shared helpers.
    ------------------------------------------------------------------------- */
-const SNAPLEX_VERSION='v3.5';
+const SNAPLEX_VERSION='v3.6';
 // Where "Report a bug" sends people. Leave email empty to hide the email option.
 const SUPPORT={
  email:'',
@@ -21427,9 +21484,9 @@ function v9Letter(c,v,f){const p=f.piece,n=f.normal;if(!types[p.type]||p.id<0&&p
 /* ---------- QR codes made of blocks ----------
    Dark squares are grouped into shapes a Snaplex block really shows from some side: four in a shape, three in a row,
    a corner, a pair, or the end of an I block. Colors are deep enough for every scanner. */
-const V9_INK={I:'#08626c',O:'#735500',L:'#9a4200',T:'#611d9a',S:'#ad1818',Y:'#a02d55',M:'#22650f',W:'#1d4bad'};
+var V9_INK={I:'#08626c',O:'#735500',L:'#9a4200',T:'#611d9a',S:'#ad1818',Y:'#a02d55',M:'#22650f',W:'#1d4bad'};
 const V9_VIEWS=[['I',['0000']],['O',['00','00']],['L',['0..','000']],['L',['000','0..']],['T',['000','.0.']],['S',['00.','.00']],['S',['.00','00.']],['LT',['000']],['YMW',['0.','00']],['OLST',['00']],['I',['0']]];
-var v9Places=null,v9QRText='',v9QRStyle={color:v5LS('snaplex-qr-color-v1')!=='off',logo:v5LS('snaplex-qr-logo-v1')!=='off'};
+var v9Places=null,v9QRText='',v9QRStyle={color:v5LS('snaplex-qr-color-v1')==='on',logo:v5LS('snaplex-qr-logo-v1')!=='off'};
 function v9Turns(){if(v9Places)return v9Places;const out=[];for(const [ids,rows] of V9_VIEWS){let q=[];rows.forEach((l,r)=>[...l].forEach((x,c)=>{if(x==='0')q.push([r,c])}));const seen=new Set();for(let k=0;k<4;k++){q=q.map(([r,c])=>[c,-r]);const a=Math.min(...q.map(x=>x[0])),b=Math.min(...q.map(x=>x[1]));q=q.map(([r,c])=>[r-a,c-b]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]);const id=q.join(';');if(!seen.has(id)){seen.add(id);out.push({ids,q})}}}return v9Places=out}
 function v9Tile(free,n,seed){let s=seed>>>0||1;const rnd=()=>((s=Math.imul(s^s>>>15,2246822519)+0x9e3779b9>>>0)/4294967296),own=new Int32Array(n*n).fill(-1),open=(r,c)=>r>=0&&c>=0&&r<n&&c<n&&free[r*n+c]&&own[r*n+c]<0,near=(r,c)=>open(r-1,c)+open(r+1,c)+open(r,c-1)+open(r,c+1),tiles=[],P=v9Turns();
  // the most boxed-in squares first, so few are left alone
@@ -21511,8 +21568,8 @@ function v10Dismiss(){const st=$('#startup');if(!st||st.classList.contains('hidd
  const first=v6FirstVisit&&!v5LS('snaplex-last-v1');v6FirstVisit=false;
  if(!first&&v5Mode==='create'){closeStartup();if(v5Mode!=='create')v5SetMode('create',{quiet:true});v5SyncTabs();return}
  if(!first&&v6IsPuzzle()){closeStartup();v5SetMode('play',{quiet:true});v5SyncTabs();return}
- // nothing open in Play yet: start the puzzle we would suggest
- const n=v8Suggest();if(n){v5LoadFromPlay(n.i);v5SyncTabs()}else{closeStartup();v5SyncTabs()}}
+ // nothing open in Play yet: show the puzzles, and let them pick one
+ if(v5Mode!=='play')v5SetMode('play',{quiet:true});if($('#startup-browser').classList.contains('hidden'))v5OpenPuzzles();v5SyncTabs()}
 function v10InitOutside(){const st=$('#startup');if(!st)return;let down=false;
  st.addEventListener('pointerdown',e=>{down=e.target===st&&e.isPrimary},true);
  st.addEventListener('pointerup',e=>{if(down&&e.target===st)v10Dismiss();down=false});
@@ -21617,7 +21674,143 @@ function v10InitInstall(){const prev=v5Install;v5Install=function(){if(!v5Instal
  const hd=v8HideDone;v8HideDone=function(){const r=hd.apply(this,arguments);if(v10ShouldAsk())v10Soon();return r}}
 
 (function v10Init(){v10InitOutside();v10InitInstall();
- if(/[?&]snxdebug/.test(location.search))window.__v10={guide:v10Guide,ask:v10Ask,should:v10ShouldAsk,dismiss:v10Dismiss,flow:v10Flow,art:v10Art,score:v10Score,state:()=>({start:!$('#startup').classList.contains('hidden'),mode:v5Mode,puzzle:currentPuzzle}),menu:()=>openMainMenu(),solve:k=>{const L=puzzleBank.map((e,i)=>i).filter(i=>puzzleBank[i][1]!=='custom').slice(k[0],k[1]);for(const i of L)setSolved(puzzleBank[i],true)}}})();
+ if(/[?&]snxdebug/.test(location.search))window.__v10={guide:v10Guide,ask:v10Ask,should:v10ShouldAsk,dismiss:v10Dismiss,flow:v10Flow,art:v10Art,score:v10Score,link:i=>{v5LoadFromPlay(i);return v4QRLink()},qr:(ink,text,color=true)=>{if(ink)Object.assign(V9_INK,ink);const c=document.createElement('canvas');v9DrawQR(c,text||v4QRLink(),{color,logo:false},null);return c.toDataURL()},state:()=>({start:!$('#startup').classList.contains('hidden'),mode:v5Mode,puzzle:currentPuzzle}),menu:()=>openMainMenu(),solve:k=>{const L=puzzleBank.map((e,i)=>i).filter(i=>puzzleBank[i][1]!=='custom').slice(k[0],k[1]);for(const i of L)setSolved(puzzleBank[i],true)}}})();
+
+/* ===========================================================================
+   Snaplex v11: a short link (/ss/), plain QR codes by default with brighter
+   block colors, a PNG button for QR codes, saved builds kept in My stuff,
+   a Solved page, My stuff on computers, and no install question once the
+   app is installed.
+   ======================================================================== */
+
+/* ---------- short links ----------
+   chickacruh.github.io/ss/ forwards to the app with everything after it, so codes and links are shorter. */
+const V11_SHORT='https://chickacruh.github.io/ss/';
+v4QRLink=function(){return V11_SHORT+'#snx='+encodePuzzleQR()+v6NameParam()};
+v3ShareBase=function(){return /\.github\.io$/.test(location.hostname)?location.origin+'/ss/':V11_SHORT};
+
+/* ---------- QR codes ----------
+   Block colors are as bright as they can be while a phone still reads them: each color is about 70% lighter
+   than before, the most that still scanned as reliably as the old colors in our reader tests. */
+Object.assign(V9_INK,{I:'#007f8d',O:'#9d7400',L:'#cb5700',T:'#a131ff',S:'#e70000',Y:'#e4004f',M:'#1d8500',W:'#1e66ff'});
+async function v11QRBlob(){if(!v9QRText)return null;await v9RenderQR();return new Promise(r=>qrCanvas.toBlob(r,'image/png'))}
+function v11InitQR(){const dl=$('#qr-download'),row=dl&&dl.parentElement;if(!row||$('#qr-png'))return;
+ const png=document.createElement('button');png.type='button';png.id='qr-png';png.innerHTML=icon('download')+'<span>Save PNG</span>';
+ png.onclick=async()=>{const b=await v11QRBlob();if(!b)return;download(b,v9QRName()+' QR.png');toast('QR code saved as a PNG')};
+ if(v9CanSend()){dl.innerHTML=icon('share-2')+'<span>Send picture</span>';row.insertBefore(png,dl.nextSibling);row.classList.add('v11-three')}
+ else{dl.classList.add('v8-gone');png.className='qr-primary';row.prepend(png)}
+ const oq=openQR;openQR=function(){const r=oq.apply(this,arguments);png.disabled=dl.disabled;return r}}
+
+/* ---------- is the app installed? ----------
+   Android tells us (getInstalledRelatedApps, appinstalled, and opening the app itself). On an iPhone the
+   Home Screen app keeps its own storage, so Safari cannot know; there we only stop asking after "Yes". */
+function v11Installed(){return v5LS('snaplex-installed-v1')==='1'}
+function v11InitInstalled(){const mark=on=>{v5LS('snaplex-installed-v1',on?'1':'0');if(typeof v9SyncInstall==='function')v9SyncInstall()};
+ if(v5Standalone())mark(true);
+ window.addEventListener('appinstalled',()=>mark(true));
+ window.addEventListener('beforeinstallprompt',()=>{if(v11Installed())mark(false)});
+ if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(a=>{if(a&&a.length)mark(true)}).catch(()=>{});
+ const ci=v9CanInstall;v9CanInstall=function(){return !v11Installed()&&ci.apply(this,arguments)};
+ const sa=v10ShouldAsk;v10ShouldAsk=function(){return !v11Installed()&&sa.apply(this,arguments)}}
+
+/* ---------- saved builds ----------
+   A build saved from Create stays in this browser and shows up in My stuff. Saving again updates it. */
+const V11_BUILDS='snaplex-builds-v1';
+var v11Cur=v5LS('snaplex-build-cur-v1')||'',v11Entries=new Map();
+function v11Builds(){try{const a=JSON.parse(v5LS(V11_BUILDS)||'[]');return Array.isArray(a)?a.filter(b=>b&&b.id&&Array.isArray(b.pieces)):[]}catch(e){return[]}}
+function v11Store(list){try{localStorage.setItem(V11_BUILDS,JSON.stringify(list));return true}catch(e){toast('This browser is out of room for saved builds');return false}}
+function v11Pack(ps){return ps.map(p=>[p.type,[...p.origin],clone(p.cells),!!p.hidden,p.color||null])}
+function v11Sig(ps){return JSON.stringify(ps.map(p=>[p.type,p.origin,p.cells,!!p.hidden,p.color||null]).sort((a,b)=>JSON.stringify(a)<JSON.stringify(b)?-1:1))}
+function v11SetCur(id){v11Cur=id||'';v5LS('snaplex-build-cur-v1',v11Cur)}
+function v11CurBuild(){return v11Cur?v11Builds().find(b=>b.id===v11Cur)||null:null}
+function v11Saved(){const b=v11CurBuild();return !!b&&pieces.length>0&&v11Sig(pieces)===v11Sig(b.pieces.map(d=>({type:d[0],origin:d[1],cells:d[2],hidden:d[3],color:d[4]})))}
+function v11Entry(b){const k=b.id+'@'+b.t;let e=v11Entries.get(k);if(!e){e=[b.name,'build',b.pieces,b.cam||{}];v11Entries.set(k,e)}return e}
+function v11Ago(t){const s=(Date.now()-t)/1e3;if(s<60)return 'just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';const d=Math.floor(s/86400);if(d<7)return d===1?'yesterday':d+' days ago';return new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'})}
+function v11Esc(s){return v6Esc(String(s||''))}
+function v11CanSave(){if(v5Sc()){toast('Switch to Blocks to save a build');return false}if(!pieces.length){toast('Place a block first, then save');return false}return true}
+function v11Write(id,name){const list=v11Builds(),now=Date.now(),data={id,name,t:now,pieces:v11Pack(pieces),reel:reel.map(serializePieces),cam:{yaw:cam.yaw,pitch:cam.pitch,zoom:cam.zoom}},i=list.findIndex(b=>b.id===id);
+ if(i>=0)list[i]=data;else list.unshift(data);if(!v11Store(list))return false;v11SetCur(id);v4Haptic('snap');toast('Saved to My stuff');v11Sync();v8RenderMine();if(typeof v10Soon==='function')v10Soon();return true}
+function v11NameDialog({title,label,value,go,extra}){const ov=v5Dialog({icon:'save',className:'v11-name',title,body:`<label class="v11-field"><span>${label}</span><input type="text" maxlength="40" autocomplete="off" enterkeyhint="done"></label>`,buttons:[{label:'Save',primary:true,action:()=>go(inp.value)},...(extra||[]),{label:'Cancel',link:true}]});
+ const inp=ov.querySelector('input');inp.value=value;inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ov.querySelector('.btn.primary').click()}});setTimeout(()=>{inp.focus();inp.select()},60);return ov}
+function v11Clean(s,fallback){return (s||'').replace(/\s+/g,' ').trim().slice(0,40)||fallback}
+function v11NextName(){const names=new Set(v11Builds().map(b=>b.name));let n=v11Builds().length+1;while(names.has('Build '+n))n++;return 'Build '+n}
+function v11Save(){if(!v11CanSave())return;const cur=v11CurBuild();
+ if(cur){if(v11Saved()){toast('Already saved in My stuff');return}v11Write(cur.id,cur.name);return}
+ v11NameDialog({title:'Save this build',label:'Name',value:v11NextName(),go:v=>v11Write('b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),v11Clean(v,v11NextName()))})}
+function v11SaveAs(){if(!v11CanSave())return;const cur=v11CurBuild();v11NameDialog({title:'Save a copy',label:'Name',value:cur?cur.name+' copy':v11NextName(),go:v=>v11Write('b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),v11Clean(v,v11NextName()))})}
+function v11Rename(id){const b=v11Builds().find(x=>x.id===id);if(!b)return;v11NameDialog({title:'Rename build',label:'Name',value:b.name,go:v=>{const list=v11Builds(),x=list.find(y=>y.id===id);if(!x)return;x.name=v11Clean(v,x.name);v11Store(list);v8RenderMine()}})}
+function v11Delete(id){const b=v11Builds().find(x=>x.id===id);if(!b)return;confirmAction('Delete saved build?','Delete “'+b.name+'” from My stuff? This can’t be undone. What is on your board now stays.',()=>{v11Store(v11Builds().filter(x=>x.id!==id));if(v11Cur===id)v11SetCur('');v11Sync();v8RenderMine();toast('Build deleted')})}
+function v11OpenBuild(id){const b=v11Builds().find(x=>x.id===id);if(!b)return;
+ const go=()=>{v8CloseMine();v8HideDone();if(v5Mode!=='create')v5SetMode('create',{quiet:true});if(sculpt.active)sculptExit();$('#startup').classList.add('hidden');checkpoint();
+  pieces=b.pieces.map((d,i)=>({id:i+1,type:d[0],origin:[...d[1]],cells:clone(d[2]),hidden:!!d[3],color:d[4]||undefined}));reel=Array.isArray(b.reel)?b.reel.map(serializePieces):[];nextId=pieces.length+1;selected=null;currentPuzzle=-1;cameraLock=false;editingLocked=false;hideColors=false;savedView=null;
+  if(b.cam&&Number.isFinite(b.cam.yaw))cam={...cam,...b.cam};v11SetCur(b.id);afterChange();try{v5Fit()}catch(e){}v5SyncTabs();v11Sync();toast('Opened “'+b.name+'”')};
+ // the board in Create, not the puzzle on screen, is what would be replaced
+ const own=v5Mode==='create'&&!v6IsPuzzle()?pieces:(v6Own&&v6Own.pieces)||[];
+ if(own.length&&!(v11Cur&&v11Saved()&&v5Mode==='create')&&v11Sig(own)!==v11Sig(b.pieces.map(d=>({type:d[0],origin:d[1],cells:d[2],hidden:d[3],color:d[4]}))))confirmAction('Open “'+b.name+'”?','It replaces what is on your Create board now. You can bring that back with Undo.',go);else go()}
+
+/* the Save buttons say whether the board is saved */
+function v11Place(){const t=$('#v8-tools-btn');if(t&&t.offsetWidth)document.documentElement.style.setProperty('--v11-save-x',(t.offsetLeft+t.offsetWidth+8)+'px')}
+function v11Sync(){const saved=v11Saved();v11Place();document.querySelectorAll('[data-v11-save]').forEach(b=>{b.classList.toggle('is-saved',saved);const l=b.querySelector('.lbl,span');if(l)l.textContent=saved?'Saved':(b.dataset.v11Save||'Save');const ic=b.querySelector('.ic');if(ic)ic.outerHTML=icon(saved?'check':'save');b.disabled=v5Sc()})}
+function v11InitSave(){
+ // phone: next to Tools; computer: in the side panel
+ const tb=$('#v8-tools-btn');if(tb&&!$('#v11-save')){const s=document.createElement('button');s.type='button';s.id='v11-save';s.className='v11-save-btn';s.dataset.v11Save='Save';s.setAttribute('aria-label','Save build to My stuff');s.innerHTML=icon('save')+'<span>Save</span>';s.onclick=()=>{v4Haptic('tap');v11Save()};tb.after(s)}
+ const ct=$('#v5-create-tools');if(ct&&!ct.querySelector('[data-v11-save]')){const s=document.createElement('button');s.type='button';s.className='btn full';s.dataset.v11Save='Save build';s.innerHTML=icon('save')+'<span class="lbl">Save build</span>';s.onclick=v11Save;ct.querySelector('[data-v5=wizard]').after(s)}
+ // Tools menu on the phone
+ const tm=$('#v8-tools');if(tm&&!tm.querySelector('.v11-saveas')){const x=document.createElement('button');x.type='button';x.className='v11-saveas';x.setAttribute('role','menuitem');x.innerHTML=icon('copy')+'<span>Save a copy</span>';x.onclick=()=>{v8CloseTools();v11SaveAs()};const nb=[...tm.children].find(b=>/New build/.test(b.textContent));tm.insertBefore(x,nb||null)}
+ // Share menu: keep it in My stuff, or download a file
+ const sv=$('#save');if(sv&&!$('#v11-save-mine')){sv.querySelector('strong').textContent='Project file';sv.querySelector('small').textContent='Download it to open on another device';
+  const m=sv.cloneNode(true);m.id='v11-save-mine';m.removeAttribute('disabled');m.querySelector('strong').textContent='Save to My stuff';m.querySelector('small').textContent='Keep it here to open again later';m.onclick=()=>{showExportMenu(false);v11Save()};sv.before(m);
+  const so=$('#open-popover');if(so&&!$('#open-mine')){const b=document.createElement('button');b.type='button';b.id='open-mine';b.setAttribute('role','menuitem');b.innerHTML=`${icon('star')}<span><strong>My saved builds</strong><small>Builds you saved in My stuff</small></span>`;b.onclick=()=>{v9ShowOpen(false);v8Go('mine')};so.prepend(b)}}
+ // a new or loaded board is not the saved build any more
+ $('#new')?.addEventListener('click',()=>setTimeout(()=>{if(!pieces.length)v11SetCur('');v11Sync()},0));
+ const lp=loadPuzzle;loadPuzzle=function(){const r=lp.apply(this,arguments);if(v5Mode==='create'&&!v11Saved())v11SetCur('');v11Sync();return r};
+ const ac=afterChange;afterChange=function(){const r=ac.apply(this,arguments);v11Sync();return r};
+ const sm=v5SetMode;v5SetMode=function(){const r=sm.apply(this,arguments);v11Sync();return r};
+ addEventListener('resize',v11Place);v11Sync()}
+
+/* ---------- My stuff ----------
+   Saved builds and the user's own puzzles. Solved puzzles have their own page, one tap away. */
+var v11View='home';
+function v11BuildCard(b){const cell=document.createElement('div');cell.className='v8-cell v11-build';const n=b.pieces.length;
+ cell.innerHTML=`<button type="button" class="puzzle-item v8-card${b.id===v11Cur&&v5Mode==='create'?' current':''}" aria-label="Open ${v11Esc(b.name)}"><span class="v8-img"><img alt="" decoding="async"></span><span class="puzzle-name">${v11Esc(b.name)}</span><span class="v8-level">${n} block${n===1?'':'s'} · ${v11Ago(b.t)}</span></button>
+  <div class="v11-card-acts"><button type="button" class="v11-act" aria-label="Rename ${v11Esc(b.name)}" title="Rename">${icon('pencil')}</button><button type="button" class="v11-act v11-del" aria-label="Delete ${v11Esc(b.name)}" title="Delete">${icon('trash-2')}</button></div>`;
+ v7Thumb(cell.querySelector('img'),v11Entry(b));cell.firstElementChild.onclick=()=>v11OpenBuild(b.id);
+ const [ren,del]=cell.querySelectorAll('.v11-act');ren.onclick=()=>v11Rename(b.id);del.onclick=()=>v11Delete(b.id);return cell}
+function v11Empty(text,label,fn){const d=document.createElement('div');d.className='v8-none';d.innerHTML=`<p>${text}</p><button type="button" class="btn">${label}</button>`;d.querySelector('button').onclick=()=>{v8CloseMine();fn()};return d}
+function v11Head(title,count){const h=document.createElement('div');h.className='v11-head';h.innerHTML=`<h3>${title}</h3>${count?`<span>${count}</span>`:''}`;return h}
+v8RenderMine=function(){const m=$('#v8-mine');if(!m||m.classList.contains('hidden'))return;const lib=v8Library(),won=lib.filter(i=>isSolved(puzzleBank[i])),mine=v8Mine(),builds=v11Builds(),
+  times=won.map(i=>v7Store()[puzzleKey(puzzleBank[i])]).filter(r=>r&&r.b).map(r=>r.b),fast=v7TimerOn&&times.length?v7Clock(Math.min(...times)):'';
+ const wrap=document.createElement('div');wrap.className='v11-wrap';m.replaceChildren(wrap);m.classList.toggle('v11-sub',v11View==='solved');
+ if(v11View==='solved'){
+  wrap.innerHTML=`<button type="button" class="v11-back">${icon('chevron-left')}<span>My stuff</span></button><h2>Solved puzzles</h2><p class="v11-sub-line">${won.length} of ${lib.length} solved${fast?' · fastest '+fast:''}</p>`;
+  wrap.querySelector('.v11-back').onclick=()=>{v11View='home';v8RenderMine();m.scrollTop=0};
+  if(won.length){const g=document.createElement('div');g.className='v8-grid';won.forEach(i=>g.append(v8Card(i)));wrap.append(g)}
+  else wrap.append(v11Empty('Every puzzle you solve is kept here with your best time.','Pick a puzzle',()=>v8Go('play')));return}
+ wrap.innerHTML='<h2>My stuff</h2>';
+ const pct=lib.length?Math.round(won.length/lib.length*100):0,sv=document.createElement('button');sv.type='button';sv.className='v11-solved';
+ sv.innerHTML=`<span class="v11-solved-ic">${icon('check')}</span><span class="v11-solved-t"><strong>Solved puzzles</strong><small>${won.length} of ${lib.length}${fast?' · fastest '+fast:''}</small><span class="v11-bar"><i style="width:${pct}%"></i></span></span>${icon('chevron-right')}`;
+ sv.onclick=()=>{v11View='solved';v8RenderMine();m.scrollTop=0};wrap.append(sv);
+ wrap.append(v11Head('My builds',builds.length?String(builds.length):''));
+ if(builds.length){const g=document.createElement('div');g.className='v8-grid';builds.forEach(b=>g.append(v11BuildCard(b)));wrap.append(g)}
+ else wrap.append(v11Empty('Builds you save in Create are kept here, so you can come back and keep building.','Start building',()=>v8Go('create')));
+ wrap.append(v11Head('My puzzles',mine.length?String(mine.length):''));
+ if(mine.length){const g=document.createElement('div');g.className='v8-grid';mine.forEach(i=>g.append(v8Card(i,{del:true})));wrap.append(g)}
+ else wrap.append(v11Empty('Challenges you make, or get from a friend, are kept here.','Make a challenge',()=>{v8Go('create');setTimeout(v5StartWizard,60)}));
+ const links=document.createElement('div');links.className='v8-links';wrap.append(links);
+ [['scan-qr-code','Scan a QR code',()=>openQR('import')],['circle-help','How Snaplex works',()=>v5Welcome(true)],['message-square','Feedback',()=>v3OpenReport()],...(v9CanInstall()?[['smartphone','Install app',v5Install]]:[])].forEach(([ic,t,fn])=>{const b=document.createElement('button');b.type='button';b.innerHTML=icon(ic)+`<span>${t}</span>`+icon('chevron-right');b.onclick=()=>{if(ic==='circle-help')v8CloseMine();fn()};links.append(b)})};
+
+/* My stuff on a computer: a third place in the top bar, under it */
+function v11InitDesk(){const g=document.querySelector('.v5-mode');if(!g||g.querySelector('[data-mode=mine]'))return;
+ const b=document.createElement('button');b.type='button';b.dataset.mode='mine';b.title='Your builds, puzzles and solves';b.innerHTML=icon('star')+'<span>My stuff</span>';g.append(b);
+ g.addEventListener('click',e=>{const x=e.target.closest('[data-mode]');if(!x)return;if(x.dataset.mode==='mine'){e.stopPropagation();if(v8MineOpen())v8CloseMine();else{v11View='home';v8Go('mine')}}else if(v8MineOpen()){v8CloseMine();if(x.dataset.mode===v5Mode){e.stopPropagation();if(v5Mode==='play'&&!(currentPuzzle>=0||prismShowcase))v5OpenPuzzles()}}},true);
+ const top=()=>{const h=document.querySelector('.topbar');if(h)document.documentElement.style.setProperty('--v11-top',Math.round(h.getBoundingClientRect().bottom)+'px')};top();addEventListener('resize',top)}
+function v11SyncDesk(){const open=v8MineOpen();document.querySelectorAll('.v5-mode button').forEach(b=>{const on=open?b.dataset.mode==='mine':b.dataset.mode===v5Mode;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))})}
+
+(function v11Init(){v11InitQR();v11InitInstalled();v11InitSave();v11InitDesk();
+ const om=v8OpenMine;v8OpenMine=function(){const was=v8MineOpen();if(!was)v11View='home';return om.apply(this,arguments)};
+ const st=v5SyncTabs;v5SyncTabs=function(){const r=st.apply(this,arguments);v11SyncDesk();return r};v11SyncDesk();
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&v8MineOpen()&&!$('#v5-dialog')&&$('#modal').classList.contains('hidden')){if(v11View==='solved'){v11View='home';v8RenderMine()}else v8CloseMine()}});
+ if(/[?&]snxdebug/.test(location.search))window.__v11={builds:v11Builds,save:v11Save,write:v11Write,open:v11OpenBuild,saved:v11Saved,cur:()=>v11Cur,place:t=>{activeType=t;draft=clone(types[t].cells);for(let y=0;y<8;y++)for(let x=0;x<8;x++)if(valid(t,draft,[x,y,0]))return placeAt([x,y,0]);return false},openQR:k=>openQR(k),installed:v11Installed,link:()=>v4QRLink(),share:()=>v3ShareLink(),view:()=>v11View}})();
 
 })();
 </script>

@@ -1,6 +1,6 @@
 // Snaplex Studio offline support: always try the network first so updates
 // show up right away, and fall back to the last saved copy when offline.
-const CACHE = 'snaplex-studio-v3';
+const CACHE = 'snaplex-studio-v4';
 const CORE = ['./', './manifest.webmanifest', './icon-192.png?v=2', './icon-512.png?v=2'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
