@@ -109,3 +109,72 @@
  .site-header .nav{padding-inline:12px;gap:8px}.site-header .brand{font-size:15px}.site-header .nav-links{gap:11px;font-size:12.5px}
 }
 @media(max-width:340px){[data-page=home] #nav-desktop .portfolio-home .text{font-size:13.5px!important;letter-spacing:-.03em!important}[data-page=home] #nav-desktop #Frame_1{column-gap:9px!important;grid-column-gap:9px!important}[data-page=home] #nav-desktop #Frame_1 .text{font-size:12px!important}}
+
+/* ================= round 2 ================= */
+/* home: the work shows on the first screen */
+.hero-line{margin:2px 0 0;max-width:34ch;color:#fff;font:400 clamp(17px,1.5vw,21px)/1.45 Geist,Arial,sans-serif;text-shadow:0 1px 12px #000c}
+[data-page=home] #hero{height:min(52svh,600px)!important;min-height:400px!important}
+[data-page=home] #Content{padding-block:44px 28px!important}
+[data-page=home] #Content_0{row-gap:8px!important}
+[data-page=home] #hero~#Project{margin-top:0!important}
+video.card-clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s;pointer-events:none}
+video.card-clip.on{opacity:1}
+@media(max-width:767px){
+ [data-page=home] #hero{height:300px!important;min-height:0!important}
+ [data-page=home] #hero>#Frame_164{top:92px!important}
+ [data-page=home] #Content{padding-block:18px 6px!important}
+ [data-page=home] #Content_0{row-gap:2px!important}
+ [data-page=home] #Text_0,[data-page=home] #Text_0 .text{font-size:26px!important;line-height:1.25!important}
+}
+/* next project */
+.np{box-sizing:border-box;width:100%;max-width:1440px;margin:0 auto;padding:48px 32px 56px;font-family:Geist,Arial,sans-serif;color:#17171c}
+.case .np{padding-inline:0}
+.np-next{display:grid;grid-template-columns:200px 1fr auto;align-items:center;gap:32px;padding:16px 32px 16px 16px;border:1px solid #0000001f;border-radius:20px;background:#fff;color:inherit;text-decoration:none;transition:border-color .2s,background .2s}
+.np-next:hover{border-color:#7447d6;background:#faf8ff}
+.np-next img{display:block;width:100%;height:150px;object-fit:cover;border-radius:10px}
+.np-t{display:grid;gap:4px;min-width:0;font-size:16px;line-height:1.45;color:#5a5a63}
+.np-t b{font-size:clamp(28px,3.4vw,44px);line-height:1.1;font-weight:500;letter-spacing:-.03em;color:#17171c}
+.np-k{font-size:14px;color:#7447d6;font-weight:500}
+.np-a{font-size:32px;color:#7447d6;transition:transform .2s}.np-next:hover .np-a{transform:translateX(6px)}
+.np-row{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:18px;font-size:15px}
+.np-row a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#5b34b5;text-decoration:none}.np-row a:hover{text-decoration:underline}
+@media(max-width:600px){.np{padding:32px 16px 40px}.np-next{grid-template-columns:92px 1fr auto;gap:14px;padding:10px 14px 10px 10px;border-radius:16px}.np-next img{height:112px}.np-t{font-size:14px}.np-t b{font-size:24px}.np-a{font-size:24px}.np-row{gap:0 22px}}
+/* project story */
+.story{box-sizing:border-box;width:100%;max-width:1440px;margin:0 auto;padding:24px 32px 40px;font-family:Geist,Arial,sans-serif;color:#17171c}
+.story h2{margin:0 0 28px;font-size:clamp(28px,3.2vw,44px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.story-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.story-grid>div{border-top:1px solid #00000026;padding-top:16px}
+.story h3{margin:0 0 8px;font-size:18px;font-weight:600;letter-spacing:-.01em}
+.story p{margin:0;font-size:16px;line-height:1.6;color:#4d4d57}
+@media(max-width:1000px){.story-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.story{padding:8px 16px 24px}.story-grid{grid-template-columns:1fr;gap:22px}}
+[data-name=table] #hero,[data-name=vr_light] #hero{padding-bottom:48px!important;margin-bottom:0!important}
+/* card pack link */
+.foot-cards{display:block;padding:5px 0;font:400 14px/1.5 Geist,Arial,sans-serif;color:#3f3f4a;text-decoration:none}.foot-cards:hover{text-decoration:underline}
+/* Groove Pants demo */
+.clip{margin:0 0 88px}.clip-play,.clip iframe{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:16px;overflow:hidden;background:#120d33;cursor:pointer}
+.clip-play img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.clip-play:hover img{transform:scale(1.02)}
+.clip-b{position:absolute;left:24px;bottom:24px;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 22px 0 16px;border-radius:14px;background:#fff;color:#17122f;font:600 17px/1 Geist,Arial,sans-serif}
+.clip-b svg{width:26px;height:26px;fill:#7447d6}.clip figcaption{padding:10px 2px;font-size:13px;color:#5f5d69}
+.video-grid.solo{grid-template-columns:minmax(0,860px)}
+@media(max-width:600px){.clip{margin-bottom:56px}.clip-b{left:12px;bottom:12px;min-height:46px;font-size:15px;padding:0 16px 0 10px}}
+/* Snaplex 3D */
+.spin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px;align-items:center;margin:0 0 88px;font-family:Geist,Arial,sans-serif}
+.spin h2{margin:0 0 14px;font-size:clamp(28px,3.2vw,44px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.spin p{margin:0;font-size:17px;line-height:1.6;color:#4d4d57;max-width:42ch}
+.spin label{display:block;margin:28px 0 6px;font-size:15px;font-weight:600}
+.spin input{width:100%;max-width:360px;height:44px;margin:0;accent-color:#7447d6;cursor:pointer}
+.spin-v{position:relative;height:clamp(320px,40vw,540px);border-radius:24px;background:radial-gradient(circle at 50% 42%,#fff,#ece7fb);overflow:hidden;display:grid;place-items:center}
+.spin-v p{grid-area:1/1;font-size:15px}.spin-v.ready p{display:none}
+.spin-v model-viewer{grid-area:1/1;width:100%;height:100%;background:none;cursor:grab;--progress-bar-height:0px}
+@media(max-width:860px){.spin{grid-template-columns:minmax(0,1fr);gap:24px;margin-bottom:56px}.spin-v{order:-1;height:340px}.spin input{max-width:none}}
+.spin{margin-top:64px}
+[data-page=home] #Project{padding-top:0!important;row-gap:12px!important}
+@media(max-width:767px){
+ .spin{margin-top:40px}
+ [data-page=home] #Project{padding-top:0!important;row-gap:0!important}
+ [data-page=home] #Container_2__new41{height:auto!important;padding:18px 12px 0!important}
+ [data-page=home] #Container_3__new41{height:auto!important;row-gap:12px!important}
+ [data-page=home] #Frame_3__new41{height:300px!important;padding-top:14px!important}
+ [data-page=home] #Project_Card_Left_0__new41{height:auto!important}
+}
