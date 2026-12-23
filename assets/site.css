@@ -1,0 +1,111 @@
+/* Shared fixes for the portfolio pages: phone layouts, readable text, the Skills grid. */
+
+/* ---------- readable grays ---------- */
+#_{--color-dark-40-:#5f5f68;--Shade-light-40-:#5f5f68;--Shade-light-50-:#5a5a63;--color-dark-50-:#5a5a63}
+.uniform-project-links>a{color:#3f3f4a!important}
+
+/* ---------- phone header: Andrew's name, same look as the home page ---------- */
+#nav-mobile_0,#nav-mobile_2{background:#ffffffeb!important}
+#nav-mobile #Logo,#nav-mobile_1 #Logo_0{width:auto;height:40px;display:flex;align-items:center;padding:0 8px;color:#7447d6;font:650 20px/1 Geist,Arial,sans-serif;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+#Menu_Boutton,#Menu_Boutton_0{padding:10px!important;color:#1b1b22;cursor:pointer}
+#Menu_Boutton svg *,#Menu_Boutton_0 svg *{stroke:#1b1b22!important}
+#nav-mobile_1 #entr_es_0{padding:14px 16px 0!important;align-items:flex-start!important;row-gap:4px!important}
+#nav-mobile_1 #entr_es_0 a{width:100%!important;height:44px!important;justify-content:flex-start!important}
+#nav-mobile_1 #CTA_button_0{justify-content:flex-start!important;align-self:stretch;height:44px!important;margin:0!important;padding:0 16px!important;background:none!important;border:0!important;filter:none!important}
+#nav-mobile_1 #entr_es_0 .text,#nav-mobile_1 #CTA_button_0 .text{color:#1b1b22!important;font:500 17px/1.3 Geist,Arial,sans-serif!important;letter-spacing:0!important}
+
+/* ---------- Skills ---------- */
+#skills{box-sizing:border-box;width:100%;max-width:1440px;margin-inline:auto;padding:72px 32px 24px;border-top:1px solid #0000001f;font-family:Geist,Arial,sans-serif;color:#17171c}
+#skills h2{margin:0 0 36px;font-size:clamp(30px,3.4vw,44px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.skill-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px}
+.skill-group h3{margin:0 0 14px;font-size:14px;font-weight:500;color:#5a5a63}
+.skill-group ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:10px}
+.skill-group li{display:flex;align-items:center;gap:12px;min-width:0;padding:10px 14px 10px 10px;border:1px solid #0000001a;border-radius:14px;background:#fff;font-size:15px;font-weight:500;line-height:1.2}
+.skill-mark{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:#0c0c10;color:#fff;font-size:16px;font-weight:600;letter-spacing:-.02em}
+.skill-mark svg{width:22px;height:22px;fill:currentColor}
+@media(max-width:767px){
+ #skills{padding:56px 20px 8px}
+ .skill-groups{grid-template-columns:minmax(0,1fr);gap:28px}
+ .skill-group ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .skill-group li{gap:10px;padding:8px 10px 8px 8px;font-size:14px}
+ .skill-mark{width:38px;height:38px;font-size:15px}
+}
+
+/* ---------- home, small phones: the name and the links no longer touch ---------- */
+@media(max-width:480px){
+ [data-page=home] #nav-desktop .portfolio-home .text{font-size:17px!important;letter-spacing:-.03em!important}
+ [data-page=home] #nav-desktop #Frame_1{column-gap:16px!important;grid-column-gap:16px!important}
+ [data-page=home] #nav-desktop #Frame_1 .text{font-size:13.5px!important}
+ .site-header .nav{padding-inline:16px;gap:12px}.site-header .brand{font-size:17px;letter-spacing:-.03em;white-space:nowrap}
+ .site-header .nav-links{gap:16px;font-size:13.5px}.site-header .nav-links a{display:inline!important}
+}
+
+/* ---------- project pages on a phone ---------- */
+@media(max-width:767px){
+ [data-page=project] #hero{padding:0 16px 64px!important}
+ [data-page=project] #hero>div{margin:0!important;row-gap:20px}
+ [data-page=project] #hero>div>div{flex:1 1 100%!important;min-width:0!important;max-width:none!important;height:auto!important;padding-top:20px!important}
+ [data-page=project] #hero>div:first-child>div:first-child{padding-top:44px!important}
+ [data-page=project] #hero .text{overflow-wrap:break-word}
+ [data-page=project] #hero [id^=Container] .text{font-size:16px!important;line-height:1.55!important}
+}
+@media(max-width:767px){
+ [data-name=table] #image,[data-name=table] #image_2,[data-name=table] #image_5{height:auto!important}
+ [data-name=table] #image{aspect-ratio:996/592}
+ [data-name=table] #image_2{aspect-ratio:16/9}
+ [data-name=table] #image_5{aspect-ratio:4/3}
+ [data-name=table] #__37,[data-name=table] #__40{object-fit:cover;transform:none!important}
+ [data-name=vr_light] #image_1{width:100%!important;height:220px!important;aspect-ratio:auto!important;border-radius:0!important}
+ [data-name=vr_light] #image_1 img{object-position:left center}
+ [data-name=vr_light] #_8741_776{height:auto!important;padding:16px 20px 0;box-sizing:border-box}
+ [data-name=vr_light] #Container_2{flex-direction:column!important;width:100%!important;height:auto!important;padding:24px 16px 0!important;row-gap:20px;box-sizing:border-box}
+ [data-name=vr_light] #Container_3{width:100%!important;height:auto!important;padding:0!important}
+ [data-name=vr_light] #Container_3>div{height:auto!important;aspect-ratio:4/3}
+ [data-name=vr_light] #Container_4{width:100%!important;height:auto!important;padding:0!important}
+ [data-name=vr_light] #Text_0{width:100%!important}
+ [data-name=vr_light] #Text_0 .text{font-size:20px!important;line-height:1.5!important}
+}
+
+/* VR Light: the opening statistic stays inside the screen */
+[data-name=vr_light] #__23{color:#5f5f68!important}
+@media(max-width:767px){
+ [data-name=vr_light] #Frame_165{width:100%!important;max-width:100%;box-sizing:border-box;align-items:center!important;height:auto!important}
+ [data-name=vr_light] #_8738_767{width:100%!important;text-align:center!important}
+}
+
+/* phone menu: one tidy list on a solid sheet */
+#nav-mobile_1{height:auto!important;background:#fff}
+#nav-mobile_1 #nav-mobile_2{background:#fff!important;padding-bottom:12px!important}
+#nav-mobile_1 #CTA_button_0{width:100%!important;min-width:0!important;box-sizing:border-box;display:flex!important;align-items:center!important}
+#nav-mobile_1 #CTA_button_0>span{width:auto!important;flex:0 0 auto!important;margin:0!important;text-align:left!important}
+/* contact details */
+.about-contact,.about-contact .text,.about-contact a{color:#4d4d57!important}
+.about-contact a:hover{color:#7447d6!important}
+@media(max-width:767px){
+ [data-page=project]:not([data-name=vr_light]) #hero>div:first-child>div:first-child{padding-top:92px!important}
+ .about-contact .text{font-size:18px!important;line-height:1.6!important}
+}
+@media(max-width:767px){
+ [data-name=wall_hang] #image,[data-name=wall_hang] #image_2{height:auto!important;aspect-ratio:996/592}
+ [data-name=wall_hang] #image_3{height:auto!important;aspect-ratio:4/3}
+ [data-name=wall_hang] #__32{transform:rotate(90deg) scale(.75,1.3334)!important}
+ [data-name=vr_light] #image{height:auto!important;aspect-ratio:1.578}
+ [data-name=vr_light] #__55{transform:rotate(-90deg) scale(.634,1.578)!important}
+ [data-name=vr_light] #Frame_8{height:auto!important}
+ [data-name=vr_light] #image_0,[data-name=vr_light] #image_2{height:auto!important;aspect-ratio:.86}
+ [data-name=vr_light] #image_3{width:100%!important;height:auto!important;aspect-ratio:996/637}
+ [data-name=vr_light] #image_4,[data-name=vr_light] #image_5{height:auto!important;aspect-ratio:.83}
+ [data-name=vr_light] #image_6{height:auto!important;aspect-ratio:996/642}
+ [data-name=vr_light] #image_7{height:auto!important;aspect-ratio:996/592}
+}
+
+/* text on m1c's orange, and captions on the dark Snaplex panel */
+[data-name=m1c] .mx-m,[data-name=m1c] .mx-m h3,[data-name=m1c] .mx-m li,[data-name=m1c] button[data-v=live][aria-pressed=true]{color:#1a0903!important}
+[data-name=quadravox] .sx-phone figcaption{color:#b9b4c6!important}
+@media(max-width:374px){
+ [data-page=home] #nav-desktop .portfolio-home .text{font-size:15px!important}
+ [data-page=home] #nav-desktop #Frame_1{column-gap:11px!important;grid-column-gap:11px!important}
+ [data-page=home] #nav-desktop #Frame_1 .text{font-size:12.5px!important}
+ .site-header .nav{padding-inline:12px;gap:8px}.site-header .brand{font-size:15px}.site-header .nav-links{gap:11px;font-size:12.5px}
+}
+@media(max-width:340px){[data-page=home] #nav-desktop .portfolio-home .text{font-size:13.5px!important;letter-spacing:-.03em!important}[data-page=home] #nav-desktop #Frame_1{column-gap:9px!important;grid-column-gap:9px!important}[data-page=home] #nav-desktop #Frame_1 .text{font-size:12px!important}}
