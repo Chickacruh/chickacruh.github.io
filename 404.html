@@ -122,11 +122,13 @@ footer{position:relative;z-index:2;padding:14px 32px 24px;text-align:center;font
 @media(max-width:600px){.pips{flex-basis:100%;justify-content:center}header{padding:18px 16px}.brand{font-size:17px}nav{gap:16px;font-size:13.5px}h1{font-size:38px}.stage{--w:min(236px,60vw);margin:8px auto 18px}.dlg{padding:18px 16px 22px}.grid{grid-template-columns:repeat(3,1fr);gap:9px}.cap strong{font-size:18px}}
 @media(max-width:374px){header{padding:16px 12px;gap:8px}.brand{font-size:15px;letter-spacing:-.03em}nav{gap:10px;font-size:12.5px}main{padding-inline:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+.mm{display:none}
+@media(max-width:767px){header{padding:12px 16px}header>nav{display:none}.mm{display:block}.mm summary{display:grid;place-items:center;width:48px;height:48px;margin-right:-10px;cursor:pointer;list-style:none}.mm summary::-webkit-details-marker{display:none}.mm svg{width:26px;fill:none;stroke:#f3f1ff;stroke-width:2;stroke-linecap:round}.mm .c,.mm[open] .o{display:none}.mm[open] .c{display:block}.mm-list{position:absolute;left:12px;right:12px;top:100%;padding:8px;border-radius:16px;background:#1d1650;box-shadow:0 18px 50px #0009}.mm-list a{display:flex;align-items:center;min-height:50px;padding:0 16px;font-size:18px;text-decoration:none;border-radius:10px}.mm-list a:hover{background:#ffffff1a}}
 </style>
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
-<header><a class="brand" href="/">Andrew Daugherty</a><nav aria-label="Main navigation"><a href="/#Project">Projects</a><a href="/#About">About</a><a href="/#Contact">Contact</a></nav></header>
+<header><a class="brand" href="/">Andrew Daugherty</a><nav aria-label="Main navigation"><a href="/#Project">Projects</a><a href="/art/">Art</a><a href="/#About">About</a><a href="/#Contact">Contact</a></nav><details class="mm"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="o" d="M3 7h18M3 12h18M3 17h18"/><path class="c" d="M5 5l14 14M19 5 5 19"/></svg></summary><div class="mm-list"><a href="/#Project">Projects</a><a href="/art/">Art</a><a href="/#About">About</a><a href="/#Contact">Contact</a></div></details></header>
 <main>
  <section class="intro"><h1>This page got lost.</h1><p>There’s nothing at this address, but you did find a pack of cards. Each one is a piece of Andrew’s work.</p><a class="home" href="/">Go to the home page</a></section>
  <section class="play" aria-label="Card pack">
@@ -247,5 +249,5 @@ $('open-binder').onclick=openBinder;$('close-binder').onclick=()=>dlg.close?dlg.
 addEventListener('keydown',e=>{if(dlg.open||state!=='cards')return;if(e.key==='ArrowRight'){up()?next(1):flip()}});
 count();newPack(false)})();
 </script>
-</body>
+<script src="/assets/nav.js" defer></script></body>
 </html>
